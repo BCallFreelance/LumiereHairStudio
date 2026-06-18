@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumière Hair Studio</title>
+  <meta name="description" content="Lumière Hair Studio — a boutique salon. Expert cuts, colour, and treatments in a space designed around you." />
+
+  <!-- Google Fonts: Cormorant Garamond (headings) + Jost (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =====================================================================
+       NAVIGATION
+       Sticky bar. Transparent on load, white-background once user scrolls
+       past 80px (JS adds .scrolled class; CSS handles the transition).
+       ===================================================================== -->
+  <header class="nav-wrapper" id="nav">
+    <nav class="nav-inner container">
+
+      <!-- Logo -->
+      <a href="#" class="nav-logo" aria-label="Lumière Hair Studio home">
+        <span class="logo-name">Lumière</span>
+        <span class="logo-sub">Hair Studio</span>
+      </a>
+
+      <!-- Centre links — hidden on mobile, visible via hamburger -->
+      <ul class="nav-links" role="list">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <!-- Desktop CTA -->
+      <a href="#contact" class="btn btn-primary btn-nav">Book Now</a>
+
+      <!-- Hamburger button — visible only on mobile -->
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+
+    <!-- Mobile dropdown menu -->
+    <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+      <ul role="list">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#contact" class="mobile-book">Book Now</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================================================================
+         HERO
+         Two-column grid: text left, CSS gradient panel right.
+         92vh minimum height gives a near-fullscreen first impression.
+         =================================================================== -->
+    <section class="hero" aria-label="Hero">
+      <div class="hero-text">
+        <p class="section-label">Westmere's Boutique Salon</p>
+        <h1>Where Every Strand Tells&nbsp;a Story.</h1>
+        <p class="hero-intro">Expert cuts, transformative colour, and tailored treatments — all in a space designed around you.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">Book Appointment</a>
+          <a href="#services" class="btn btn-outline">View Services</a>
+        </div>
+      </div>
+
+      <!-- Decorative gradient panel — represents the hero image placeholder -->
+      <div class="hero-panel" aria-hidden="true">
+        <div class="hero-panel-line"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SERVICES
+         2×2 card grid. Each card lists service rows with dotted separators.
+         fade-in class triggers IntersectionObserver animation (script.js).
+         =================================================================== -->
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-header centered">
+          <p class="section-label">What We Offer</p>
+          <h2>Our Services</h2>
+          <p class="section-intro">From a quick refresh to a complete transformation, every service is tailored to you.</p>
+        </div>
+
+        <div class="services-grid">
+
+          <!-- Card 1 -->
+          <article class="service-card fade-in">
+            <h3>Cuts &amp; Styling</h3>
+            <ul class="service-list" role="list">
+              <li><span>Women's Cut &amp; Blow Dry</span><span class="price">£45</span></li>
+              <li><span>Restyle &amp; Cut</span><span class="price">£55</span></li>
+              <li><span>Blow Dry Only</span><span class="price">£30</span></li>
+              <li><span>Fringe Trim</span><span class="price">£10</span></li>
+            </ul>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="service-card fade-in">
+            <h3>Colour Services</h3>
+            <ul class="service-list" role="list">
+              <li><span>Full Colour</span><span class="price">from £65</span></li>
+              <li><span>Highlights</span><span class="price">from £80</span></li>
+              <li><span>Balayage</span><span class="price">from £95</span></li>
+              <li><span>Root Touch-Up</span><span class="price">£45</span></li>
+              <li><span>Toner</span><span class="price">£25</span></li>
+            </ul>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="service-card fade-in">
+            <h3>Treatments</h3>
+            <ul class="service-list" role="list">
+              <li><span>Olaplex Treatment</span><span class="price">£40</span></li>
+              <li><span>Keratin Smoothing</span><span class="price">£85</span></li>
+              <li><span>Deep Conditioning</span><span class="price">£25</span></li>
+            </ul>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="service-card fade-in">
+            <h3>Special Occasions</h3>
+            <ul class="service-list" role="list">
+              <li><span>Bridal Trial</span><span class="price">£65</span></li>
+              <li><span>Wedding Day Styling</span><span class="price">£85</span></li>
+              <li><span>Occasion Updo</span><span class="price">£50</span></li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ABOUT
+         Two-column grid: photo placeholder left, copy right.
+         =================================================================== -->
+    <section class="section about" id="about">
+      <div class="container about-inner">
+
+        <!-- Gradient panel representing founder photo -->
+        <div class="about-photo fade-in" style="background-image: url('https://images.unsplash.com/photo-1700760934268-8aa0ef52ce0a?auto=format&fit=crop&w=900&q=85');" aria-hidden="true"></div>
+
+        <div class="about-text fade-in">
+          <p class="section-label">Our Story</p>
+          <h2>A Salon Built on Care and Craft.</h2>
+          <p>Lumière was founded in 2019 by Sophie Laurent, whose vision was simple: to create a salon where every client feels genuinely seen. Not just another appointment — a moment to breathe, to be looked after, and to leave feeling like yourself, only better.</p>
+          <p>Our small, expert team brings together years of experience in colour, cutting, and styling. We stay current with the latest techniques — from lived-in balayage to precision cuts — while always listening to what you actually want.</p>
+          <p>We believe beautiful hair comes from a healthy approach. That means honest consultations, quality products, and never over-promising. Just great results, every time.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         GALLERY
+         3×2 grid of CSS gradient panels. Hover reveals overlay text.
+         =================================================================== -->
+    <section class="section gallery" id="gallery">
+      <div class="container">
+        <div class="section-header centered">
+          <p class="section-label">Portfolio</p>
+          <h2>Our Work</h2>
+          <p class="section-intro">A look at some of our favourite transformations.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-panel fade-in" style="background-image: url('https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=800&q=80');" aria-label="Gallery image 1">
+            <div class="gallery-overlay"><span>View Gallery</span></div>
+          </div>
+          <div class="gallery-panel fade-in" style="background-image: url('https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=800&q=80');" aria-label="Gallery image 2">
+            <div class="gallery-overlay"><span>View Gallery</span></div>
+          </div>
+          <div class="gallery-panel fade-in" style="background-image: url('https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&w=800&q=80');" aria-label="Gallery image 3">
+            <div class="gallery-overlay"><span>View Gallery</span></div>
+          </div>
+          <div class="gallery-panel fade-in" style="background-image: url('https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=800&q=80');" aria-label="Gallery image 4">
+            <div class="gallery-overlay"><span>View Gallery</span></div>
+          </div>
+          <div class="gallery-panel fade-in" style="background-image: url('https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=800&q=80');" aria-label="Gallery image 5">
+            <div class="gallery-overlay"><span>View Gallery</span></div>
+          </div>
+          <div class="gallery-panel fade-in" style="background-image: url('https://images.unsplash.com/photo-1554519934-e32b1629d9ee?auto=format&fit=crop&w=800&q=80');" aria-label="Gallery image 6">
+            <div class="gallery-overlay"><span>View Gallery</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TEAM
+         Three stylist cards with circular gradient photo placeholders.
+         =================================================================== -->
+    <section class="section team" id="team">
+      <div class="container">
+        <div class="section-header centered">
+          <p class="section-label">The People</p>
+          <h2>Meet the Stylists</h2>
+        </div>
+
+        <div class="team-grid">
+
+          <article class="team-card fade-in">
+            <div class="team-photo" style="background-image: url('https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&h=400&q=80');" aria-hidden="true"></div>
+            <h3>Sophie Laurent</h3>
+            <p class="team-title">Senior Stylist &amp; Founder</p>
+            <p class="team-bio">Specialising in transformative colour and balayage. Sophie founded Lumière with a passion for making every client feel their best.</p>
+          </article>
+
+          <article class="team-card fade-in">
+            <div class="team-photo" style="background-image: url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=400&h=400&q=80');" aria-hidden="true"></div>
+            <h3>Amelia Rose</h3>
+            <p class="team-title">Stylist</p>
+            <p class="team-bio">An expert in precision cuts and bridal styling. Amelia's calm chair-side manner puts even nervous clients at ease.</p>
+          </article>
+
+          <article class="team-card fade-in">
+            <div class="team-photo" style="background-image: url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&h=400&q=80');" aria-hidden="true"></div>
+            <h3>Charlotte Haines</h3>
+            <p class="team-title">Junior Stylist</p>
+            <p class="team-bio">Charlotte's love for hair treatments and blowouts means clients leave with the healthiest, glossiest hair of their lives.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TESTIMONIALS
+         Dark charcoal background. Three quote cards in a grid.
+         =================================================================== -->
+    <section class="section testimonials" aria-label="Client testimonials">
+      <div class="container">
+        <div class="section-header centered">
+          <p class="section-label">Kind Words</p>
+          <h2>What Our Clients Say</h2>
+        </div>
+
+        <div class="testimonials-grid">
+
+          <article class="testimonial-card fade-in">
+            <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+            <p class="quote-text">I've been coming to Lumière for two years and wouldn't go anywhere else. Sophie is a magician with colour.</p>
+            <p class="quote-author">Rachel M.</p>
+          </article>
+
+          <article class="testimonial-card fade-in">
+            <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+            <p class="quote-text">Absolutely transformed my hair. The balayage Amelia did was exactly what I'd been dreaming of.</p>
+            <p class="quote-author">Charlotte K.</p>
+          </article>
+
+          <article class="testimonial-card fade-in">
+            <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+            <p class="quote-text">The most relaxed, beautiful salon I've ever been to. My hair has never felt so healthy.</p>
+            <p class="quote-author">Jenna P.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CONTACT
+         Two-column grid: info + hours left, Formspree form right.
+         JS intercepts submit, posts via fetch, shows success message.
+         =================================================================== -->
+    <section class="section contact" id="contact">
+      <div class="container contact-inner">
+
+        <!-- Left: info block -->
+        <div class="contact-info fade-in">
+          <p class="section-label">Get in Touch</p>
+          <h2>Book Your Appointment</h2>
+          <p class="contact-intro">We'd love to hear from you. Fill out the form and we'll be in touch to confirm your booking. Alternatively, call us directly or find us on Instagram.</p>
+
+          <ul class="contact-details" role="list">
+            <li>
+              <span class="contact-dot" aria-hidden="true"></span>
+              <span>14 High Street, Westmere, WM2 4LG</span>
+            </li>
+            <li>
+              <span class="contact-dot" aria-hidden="true"></span>
+              <a href="tel:01244000123">01244 000 123</a>
+            </li>
+            <li>
+              <span class="contact-dot" aria-hidden="true"></span>
+              <a href="mailto:hello@lumierehairstudio.co.uk">hello@lumierehairstudio.co.uk</a>
+            </li>
+          </ul>
+
+          <div class="opening-hours">
+            <h3>Opening Hours</h3>
+            <ul role="list">
+              <li><span>Monday – Tuesday</span><span>Closed</span></li>
+              <li><span>Wednesday – Friday</span><span>9:00am – 6:00pm</span></li>
+              <li><span>Saturday</span><span>8:30am – 5:00pm</span></li>
+              <li><span>Sunday</span><span>Closed</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right: contact form -->
+        <div class="contact-form-wrap fade-in">
+          <form
+            id="contact-form"
+            action="https://formspree.io/f/PLACEHOLDER"
+            method="POST"
+            novalidate
+          >
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone <span class="optional">(optional)</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" />
+            </div>
+
+            <div class="form-group">
+              <label for="service">Service Required</label>
+              <select id="service" name="service">
+                <option value="">— Select a service —</option>
+                <option value="Cuts & Styling">Cuts &amp; Styling</option>
+                <option value="Colour Services">Colour Services</option>
+                <option value="Treatments">Treatments</option>
+                <option value="Special Occasions">Special Occasions</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell us what you're looking for..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Send Enquiry</button>
+
+            <!-- Shown by JS if the fetch POST fails -->
+            <p class="form-error" id="form-error" aria-live="assertive"></p>
+          </form>
+
+          <!-- Hidden by default; shown by JS on successful submission -->
+          <div class="form-success" id="form-success" aria-live="polite">
+            Thank you — we'll be in touch shortly to confirm your booking.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       Three-column top row; divider; two-column bottom row.
+       ===================================================================== -->
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer-top">
+        <!-- Logo -->
+        <div class="footer-logo">
+          <span class="logo-name">Lumière</span>
+          <span class="logo-sub">Hair Studio</span>
+        </div>
+
+        <!-- Nav links -->
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <ul role="list">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Social -->
+        <div class="footer-social">
+          <p class="footer-follow">Follow Us</p>
+          <p class="footer-handle">@lumierehairstudio</p>
+        </div>
+      </div>
+
+      <hr class="footer-divider" />
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 Lumière Hair Studio. All rights reserved.</p>
+        <p><a href="#" class="site-credit">Site by BCallFreelance</a></p>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

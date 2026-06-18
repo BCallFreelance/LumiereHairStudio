@@ -1,0 +1,1094 @@
+/* ==========================================================================
+   LUMIÈRE HAIR STUDIO — style.css
+   Design system: quiet luxury. Airy, refined, editorial.
+   All colour values come from CSS custom properties — no loose hex codes.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. DESIGN TOKENS
+   Centralised custom properties so every element references the same palette.
+   -------------------------------------------------------------------------- */
+:root {
+  /* Palette */
+  --cream:      #FAFAF7;
+  --cream-alt:  #F4EEE6;
+  --blush:      #EDD9D9;
+  --gold:       #C4A882;
+  --gold-dark:  #A8876A;
+  --charcoal:   #2A1F1F;
+  --muted:      #7D7167;
+  --border:     #E4DCD4;
+  --white:      #FFFFFF;
+
+  /* Typography */
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Jost', sans-serif;
+
+  /* Layout */
+  --max-width:    1200px;
+  --section-v:    100px;
+  --nav-height:   72px;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. RESET & BASE
+   Minimal reset then sensible defaults for the design system.
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth; /* Fallback for browsers without JS */
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--charcoal);
+  background: var(--cream);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   3. TYPOGRAPHY SCALE
+   Fluid headings using clamp() keep sizes proportional across breakpoints.
+   -------------------------------------------------------------------------- */
+h1 {
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  color: var(--charcoal);
+}
+
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  letter-spacing: 0.04em;
+  color: var(--charcoal);
+}
+
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 1.4rem;
+  letter-spacing: 0.03em;
+  color: var(--charcoal);
+}
+
+p {
+  font-weight: 300;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+/* Section label — the small uppercase tag above every heading */
+.section-label {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 12px;
+}
+
+
+/* --------------------------------------------------------------------------
+   4. LAYOUT UTILITIES
+   .container centres and constrains all section content.
+   .section handles vertical rhythm consistently.
+   -------------------------------------------------------------------------- */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+.section {
+  padding: var(--section-v) 0;
+}
+
+/* Centred section header block (heading + intro text) */
+.section-header.centered {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.section-intro {
+  max-width: 560px;
+  margin: 16px auto 0;
+  font-size: 1rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. BUTTONS
+   Two variants: primary (filled gold) and outline (bordered charcoal).
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-block;
+  padding: 14px 36px;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--gold-dark);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--charcoal);
+  border: 1px solid var(--charcoal);
+}
+
+.btn-outline:hover {
+  background: var(--charcoal);
+  color: var(--white);
+}
+
+/* Smaller variant for the nav CTA */
+.btn-nav {
+  padding: 10px 24px;
+  font-size: 0.78rem;
+}
+
+/* Full-width button for the form submit */
+.btn-full {
+  width: 100%;
+  text-align: center;
+}
+
+
+/* --------------------------------------------------------------------------
+   6. NAVIGATION
+   Sticky header. Starts transparent; .scrolled class (added by JS) triggers
+   the white background transition as the user scrolls past 80px.
+   -------------------------------------------------------------------------- */
+.nav-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: transparent;
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* JS adds .scrolled when window.scrollY > 80 */
+.nav-wrapper.scrolled {
+  background: var(--white);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-height);
+}
+
+/* Logo */
+.nav-logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  gap: 3px;
+  text-decoration: none;
+}
+
+.logo-name {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 2.2rem;
+  letter-spacing: 0.08em;
+  color: var(--charcoal);
+}
+
+.logo-sub {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+}
+
+/* Centre nav links */
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+/* Hamburger button — hidden on desktop */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: var(--charcoal);
+  transition: opacity 0.3s ease;
+}
+
+/* Mobile dropdown — hidden by default, shown when .open is added by JS */
+.mobile-menu {
+  display: none;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.mobile-menu.open {
+  display: block;
+}
+
+.mobile-menu ul {
+  padding: 8px 0 16px;
+}
+
+.mobile-menu li a {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: var(--charcoal);
+  padding: 16px 24px;
+  transition: color 0.3s ease;
+}
+
+.mobile-menu li a:hover {
+  color: var(--gold);
+}
+
+/* Book Now link in mobile menu — styled differently to stand out */
+.mobile-menu .mobile-book {
+  color: var(--gold) !important;
+  font-weight: 500 !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. HERO
+   Two-column CSS grid. Right column is a gradient panel (no <img>).
+   Min-height 92vh gives a near-fullscreen first impression.
+   -------------------------------------------------------------------------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  min-height: 92vh;
+  padding-top: var(--nav-height); /* Push content below the fixed nav */
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 5% 80px 8%;
+}
+
+.hero-text h1 {
+  margin: 12px 0 20px;
+}
+
+.hero-intro {
+  font-size: 1rem;
+  font-weight: 300;
+  max-width: 420px;
+  margin-bottom: 36px;
+  color: var(--muted);
+}
+
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Right-hand hero image panel */
+.hero-panel {
+  background-image: url('https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1400&q=85');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  min-height: 400px;
+}
+
+/* Warm tint overlay — keeps the image on-brand without smothering it */
+.hero-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(196, 168, 130, 0.18);
+  pointer-events: none;
+}
+
+/* Thin horizontal gold line — sits above the overlay */
+.hero-panel-line {
+  position: absolute;
+  top: 33%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.9;
+  z-index: 1;
+}
+
+
+/* --------------------------------------------------------------------------
+   8. SERVICES
+   2×2 card grid with lift-on-hover effect.
+   -------------------------------------------------------------------------- */
+.services {
+  background: var(--cream-alt);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.service-card {
+  background: var(--white);
+  padding: 40px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.service-card:hover {
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.09);
+  transform: translateY(-3px);
+}
+
+.service-card h3 {
+  margin-bottom: 24px;
+}
+
+/* Service rows: flex with dotted separator between name and price */
+.service-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.service-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 11px 0;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.9rem;
+  color: var(--muted);
+  border-bottom: 1px dotted var(--border);
+}
+
+.service-list li:last-child {
+  border-bottom: none;
+}
+
+/* Prevent service name from squishing when price text is long */
+.service-list li span:first-child {
+  flex: 1;
+}
+
+.price {
+  color: var(--gold);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+
+/* --------------------------------------------------------------------------
+   9. ABOUT
+   Two-column grid: gradient photo placeholder + editorial copy.
+   -------------------------------------------------------------------------- */
+.about {
+  background: var(--cream);
+}
+
+.about-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 80px;
+}
+
+/* About section photo — stylist at work */
+.about-photo {
+  height: 480px;
+  border-radius: 4px;
+  background-size: cover;
+  background-position: center top;
+}
+
+.about-text h2 {
+  margin: 12px 0 28px;
+}
+
+.about-text p {
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.about-text p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   10. GALLERY
+   3-column grid of gradient panels with a hover overlay.
+   scale() + filter brightness create a subtle zoom-and-dim effect.
+   -------------------------------------------------------------------------- */
+.gallery {
+  background: var(--cream-alt);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.gallery-panel {
+  height: 280px;
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.gallery-panel:hover {
+  transform: scale(1.02);
+  filter: brightness(0.9);
+}
+
+/* Overlay that slides in on hover */
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-panel:hover .gallery-overlay {
+  opacity: 1;
+}
+
+.gallery-overlay span {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+
+/* --------------------------------------------------------------------------
+   11. TEAM
+   Three-column card grid with circular photo placeholders.
+   -------------------------------------------------------------------------- */
+.team {
+  background: var(--cream);
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.team-card {
+  text-align: center;
+}
+
+/* Circular photo placeholder for each stylist */
+.team-photo {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  margin: 0 auto 24px;
+  background-size: cover;
+  background-position: center top; /* Top-biased crop keeps faces in frame */
+}
+
+.team-card h3 {
+  margin-bottom: 6px;
+}
+
+.team-title {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.team-bio {
+  font-size: 0.9rem;
+  max-width: 240px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+
+/* --------------------------------------------------------------------------
+   12. TESTIMONIALS
+   Dark charcoal background with warm gold accents for contrast.
+   -------------------------------------------------------------------------- */
+.testimonials {
+  background: var(--charcoal);
+}
+
+/* Override default label colour for the dark background */
+.testimonials .section-label {
+  color: var(--gold);
+}
+
+/* Override h2 colour on dark background */
+.testimonials h2 {
+  color: var(--white);
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.testimonial-card {
+  padding: 32px 24px;
+}
+
+/* Large decorative quotation mark */
+.quote-mark {
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.quote-text {
+  color: #D0C8C0; /* Warm light grey for readability on dark bg */
+  font-size: 0.95rem;
+  line-height: 1.8;
+  font-weight: 300;
+  margin-bottom: 0;
+}
+
+.quote-author {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 16px;
+}
+
+
+/* --------------------------------------------------------------------------
+   13. CONTACT
+   Two-column grid: info block left, form right.
+   -------------------------------------------------------------------------- */
+.contact {
+  background: var(--cream);
+}
+
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.contact-info h2 {
+  margin: 12px 0 20px;
+}
+
+.contact-intro {
+  margin-bottom: 32px;
+}
+
+/* Contact detail rows: gold dot + text */
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.contact-details li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-family: var(--font-body);
+  font-weight: 300;
+  color: var(--muted);
+}
+
+.contact-details a {
+  color: var(--muted);
+  transition: color 0.3s ease;
+}
+
+.contact-details a:hover {
+  color: var(--gold);
+}
+
+/* Small square gold dot accent */
+.contact-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-top: 7px; /* Align with first line of text */
+}
+
+/* Opening hours block */
+.opening-hours h3 {
+  margin-bottom: 16px;
+}
+
+.opening-hours ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.opening-hours li {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   13a. FORM STYLES
+   Consistent, elegant field styling with a gold focus ring.
+   -------------------------------------------------------------------------- */
+.contact-form-wrap {
+  width: 100%;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  margin-bottom: 6px;
+}
+
+.optional {
+  font-weight: 300;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--charcoal);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  appearance: none; /* Remove browser default select styling */
+  -webkit-appearance: none;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+/* Gold focus ring — subtle but clear feedback */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(196, 168, 130, 0.15);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Select arrow replacement (since appearance: none removes the native arrow) */
+.form-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237D7167' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+}
+
+/* Inline error message (shown by JS on fetch failure) */
+.form-error {
+  color: #C0392B;
+  font-size: 0.85rem;
+  margin-top: 12px;
+  min-height: 1.2em;
+}
+
+/* Success message — hidden by default, shown via JS */
+.form-success {
+  display: none;
+  padding: 24px;
+  background: #F0F7F0;
+  border-left: 3px solid #5B8A5B;
+  color: #3A6A3A;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+
+/* --------------------------------------------------------------------------
+   14. FOOTER
+   Dark charcoal with a three-column top row and two-column bottom row.
+   -------------------------------------------------------------------------- */
+.footer {
+  background: var(--charcoal);
+  padding: 48px 0 32px;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: start;
+  gap: 40px;
+}
+
+/* Logo — white text variant */
+.footer-logo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footer-logo .logo-name {
+  color: var(--white);
+}
+
+.footer-logo .logo-sub {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Footer nav links */
+.footer-nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-nav a {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: #C0B8B0;
+  transition: color 0.3s ease;
+}
+
+.footer-nav a:hover {
+  color: var(--gold);
+}
+
+/* Social block */
+.footer-follow {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 8px;
+}
+
+.footer-handle {
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--gold);
+  font-size: 0.95rem;
+}
+
+/* Divider */
+.footer-divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 32px 0;
+}
+
+/* Bottom row */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer-bottom p {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.8rem;
+  color: #7D7167;
+}
+
+/* Portfolio credit link */
+.site-credit {
+  color: #7D7167;
+  transition: color 0.3s ease;
+}
+
+.site-credit:hover {
+  color: var(--gold);
+}
+
+
+/* --------------------------------------------------------------------------
+   15. FADE-IN ON SCROLL
+   Elements with .fade-in start invisible and offset downward.
+   IntersectionObserver in script.js adds .visible when they enter the
+   viewport, triggering the CSS transition to their natural position.
+   -------------------------------------------------------------------------- */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* --------------------------------------------------------------------------
+   16. RESPONSIVE — TABLET (≤768px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  :root {
+    --section-v: 64px;
+  }
+
+  /* Nav: hide desktop links and book button, show hamburger */
+  .nav-links,
+  .btn-nav {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  /* Hero: stack to single column, panel becomes a top banner */
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    flex-direction: column-reverse;
+  }
+
+  /* Panel appears above text on mobile — reorder via grid row */
+  .hero-panel {
+    grid-row: 1;
+    min-height: 280px;
+    height: 280px;
+  }
+
+  .hero-text {
+    grid-row: 2;
+    padding: 56px 5%;
+  }
+
+  /* Services: 1 column */
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* About: stack, panel first */
+  .about-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-photo {
+    height: 280px;
+    order: -1; /* Photo above text */
+  }
+
+  /* Gallery: 2 columns, shorter panels */
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-panel {
+    height: 220px;
+  }
+
+  /* Team: 1 column */
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Testimonials: 1 column */
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Contact: 1 column, info first */
+  .contact-inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  /* Footer: stack columns, centre everything */
+  .footer-top {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 32px;
+  }
+
+  .footer-logo {
+    align-items: center;
+  }
+
+  .footer-nav ul {
+    align-items: center;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   17. RESPONSIVE — MOBILE (≤480px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .hero-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Gallery stays 2 columns but panels are slightly shorter */
+  .gallery-panel {
+    height: 180px;
+  }
+
+  .testimonial-card {
+    padding: 24px 16px;
+  }
+}
